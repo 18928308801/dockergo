@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    container_name: dockergo-web
+    ports:
+      - "5000:5000"
+    volumes:
+      # 只挂载核心的 app 目录，让修改实时生效
+      - ./app:/app
+      # 挂载Docker引擎
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - FLASK_ENV=development
+      - FLASK_APP=__init__.py
+    networks:
+      - dockergo-net
+
+networks:
+  dockergo-net:
+    external: true
